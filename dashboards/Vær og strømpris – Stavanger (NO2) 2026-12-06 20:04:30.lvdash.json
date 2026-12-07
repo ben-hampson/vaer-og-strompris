@@ -1063,21 +1063,21 @@
       "layoutVersion": "GRID_V1"
     },
     {
-      "name": "datakvalitet",
-      "displayName": "Datakvalitet",
+      "name": "varmegrader_pris",
+      "displayName": "Varmegrader vs. pris",
       "layout": [
         {
           "widget": {
-            "name": "feilede_kritiske",
+            "name": "snitt_hdd",
             "queries": [
               {
                 "name": "main_query",
                 "query": {
-                  "datasetName": "ds_dq",
+                  "datasetName": "ds_daily",
                   "fields": [
                     {
-                      "name": "measure(failed_critical_checks)",
-                      "expression": "MEASURE(`failed_critical_checks`)"
+                      "name": "avg(heating_degree_days)",
+                      "expression": "AVG(`heating_degree_days`)"
                     }
                   ],
                   "disaggregated": false
@@ -1085,20 +1085,24 @@
               }
             ],
             "spec": {
-              "frame": {},
+              "frame": {
+                "showTitle": true,
+                "title": "Snitt varmegrader per dag"
+              },
               "version": 2,
               "widgetType": "counter",
               "encodings": {
                 "value": {
-                  "fieldName": "measure(failed_critical_checks)",
+                  "fieldName": "avg(heating_degree_days)",
                   "format": {
                     "abbreviation": "none",
                     "decimalPlaces": {
-                      "places": 0,
+                      "places": 1,
                       "type": "max"
                     },
                     "type": "number-plain"
-                  }
+                  },
+                  "formatTemplate": "{{ @formatted }} °C·dag"
                 }
               },
               "data": {
@@ -1109,68 +1113,22 @@
           "position": {
             "x": 0,
             "y": 0,
-            "width": 4,
+            "width": 3,
             "height": 3
           }
         },
         {
           "widget": {
-            "name": "filter_tabell",
-            "queries": [
-              {
-                "name": "dashboards/01f1f1a7ddce1944810be3119d269f68/datasets/01f1f1a83fd2150db80f7edbd86afb8f_table_name",
-                "query": {
-                  "datasetName": "ds_dq",
-                  "fields": [
-                    {
-                      "name": "table_name",
-                      "expression": "`table_name`"
-                    },
-                    {
-                      "name": "table_name_associativity",
-                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
-                    }
-                  ],
-                  "disaggregated": false
-                }
-              }
-            ],
-            "spec": {
-              "version": 2,
-              "frame": {
-                "showTitle": true,
-                "title": "Filtrer på tabell"
-              },
-              "widgetType": "filter-multi-select",
-              "encodings": {
-                "fields": [
-                  {
-                    "fieldName": "table_name",
-                    "queryName": "dashboards/01f1f1a7ddce1944810be3119d269f68/datasets/01f1f1a83fd2150db80f7edbd86afb8f_table_name"
-                  }
-                ]
-              }
-            }
-          },
-          "position": {
-            "x": 0,
-            "y": 10,
-            "width": 6,
-            "height": 2
-          }
-        },
-        {
-          "widget": {
-            "name": "feilede_api_kall",
+            "name": "snitt_pris_hdd",
             "queries": [
               {
                 "name": "main_query",
                 "query": {
-                  "datasetName": "ds_ingestion",
+                  "datasetName": "ds_daily",
                   "fields": [
                     {
-                      "name": "measure(failed_calls)",
-                      "expression": "MEASURE(`failed_calls`)"
+                      "name": "avg(mean_price)",
+                      "expression": "AVG(`mean_price`)"
                     }
                   ],
                   "disaggregated": false
@@ -1178,20 +1136,24 @@
               }
             ],
             "spec": {
-              "frame": {},
+              "frame": {
+                "showTitle": true,
+                "title": "Snittpris"
+              },
               "version": 2,
               "widgetType": "counter",
               "encodings": {
                 "value": {
-                  "fieldName": "measure(failed_calls)",
+                  "fieldName": "avg(mean_price)",
                   "format": {
                     "abbreviation": "none",
                     "decimalPlaces": {
-                      "places": 0,
+                      "places": 3,
                       "type": "max"
                     },
                     "type": "number-plain"
-                  }
+                  },
+                  "formatTemplate": "{{ @formatted }} kr/kWh"
                 }
               },
               "data": {
@@ -1200,175 +1162,71 @@
             }
           },
           "position": {
-            "x": 4,
+            "x": 3,
             "y": 0,
-            "width": 4,
+            "width": 3,
             "height": 3
           }
         },
         {
           "widget": {
-            "name": "filter_bestatt",
-            "queries": [
-              {
-                "name": "dashboards/01f1f1a7ddce1944810be3119d269f68/datasets/01f1f1a83fd2150db80f7edbd86afb8f_passed",
-                "query": {
-                  "datasetName": "ds_dq",
-                  "fields": [
-                    {
-                      "name": "passed",
-                      "expression": "`passed`"
-                    },
-                    {
-                      "name": "passed_associativity",
-                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
-                    }
-                  ],
-                  "disaggregated": false
-                }
-              }
-            ],
-            "spec": {
-              "version": 2,
-              "frame": {
-                "showTitle": true,
-                "title": "Filtrer på bestått"
-              },
-              "widgetType": "filter-single-select",
-              "encodings": {
-                "fields": [
-                  {
-                    "fieldName": "passed",
-                    "queryName": "dashboards/01f1f1a7ddce1944810be3119d269f68/datasets/01f1f1a83fd2150db80f7edbd86afb8f_passed"
-                  }
-                ]
-              }
-            }
-          },
-          "position": {
-            "x": 6,
-            "y": 10,
-            "width": 6,
-            "height": 2
-          }
-        },
-        {
-          "widget": {
-            "name": "siste_kjoring",
+            "name": "hdd_pris_scatter",
             "queries": [
               {
                 "name": "main_query",
                 "query": {
-                  "datasetName": "ds_task_runs",
+                  "datasetName": "ds_daily",
                   "fields": [
                     {
-                      "name": "max(finished_at)",
-                      "expression": "MAX(`finished_at`)"
+                      "name": "season",
+                      "expression": "`season`"
+                    },
+                    {
+                      "name": "date_local",
+                      "expression": "`date_local`"
+                    },
+                    {
+                      "name": "heating_degree_days",
+                      "expression": "`heating_degree_days`"
+                    },
+                    {
+                      "name": "mean_price",
+                      "expression": "`mean_price`"
                     }
                   ],
-                  "disaggregated": false
+                  "disaggregated": true
                 }
               }
             ],
             "spec": {
               "frame": {
                 "showTitle": true,
-                "title": "Siste kjøring"
-              },
-              "version": 2,
-              "widgetType": "counter",
-              "encodings": {
-                "value": {
-                  "fieldName": "max(finished_at)",
-                  "format": {
-                    "date": "year-month-day",
-                    "time": "locale-hour-minute",
-                    "type": "date-time"
-                  }
-                }
-              },
-              "data": {
-                "queryName": "main_query"
-              }
-            }
-          },
-          "position": {
-            "x": 8,
-            "y": 0,
-            "width": 4,
-            "height": 3
-          }
-        },
-        {
-          "widget": {
-            "name": "api_kall_per_dag",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "datasetName": "ds_ingestion",
-                  "fields": [
-                    {
-                      "name": "status",
-                      "expression": "`status`"
-                    },
-                    {
-                      "name": "day",
-                      "expression": "`day`"
-                    },
-                    {
-                      "name": "sum(n_calls)",
-                      "expression": "SUM(`n_calls`)"
-                    },
-                    {
-                      "name": "kilde",
-                      "expression": "`kilde`"
-                    }
-                  ],
-                  "disaggregated": false
-                }
-              }
-            ],
-            "spec": {
-              "facet": {
-                "type": "wrap",
-                "fieldName": "kilde",
-                "displayName": "Kilde",
-                "scale": {
-                  "type": "categorical"
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "value": "API-kall per dag",
-                  "fields": []
-                }
+                "title": "Varmegrader vs. strømpris"
               },
               "version": 3,
               "mark": {
-                "layout": "stack"
+                "opacity": 0.65
               },
-              "widgetType": "bar",
+              "widgetType": "scatter",
               "encodings": {
                 "x": {
-                  "fieldName": "day",
+                  "fieldName": "heating_degree_days",
                   "axis": {
-                    "title": "Dag"
+                    "title": "Varmegrader (°C·dag)"
                   },
                   "scale": {
-                    "type": "temporal"
+                    "type": "quantitative"
                   }
                 },
                 "y": {
-                  "fieldName": "sum(n_calls)",
+                  "fieldName": "mean_price",
                   "axis": {
-                    "title": "Antall API-kall"
+                    "title": "Snittpris (kr/kWh)"
                   },
                   "format": {
                     "abbreviation": "none",
                     "decimalPlaces": {
-                      "places": 0,
+                      "places": 2,
                       "type": "max"
                     },
                     "type": "number-plain"
@@ -1378,177 +1236,20 @@
                   }
                 },
                 "color": {
-                  "fieldName": "status",
+                  "fieldName": "season",
                   "legend": {
-                    "title": "Status"
+                    "title": "Sesong"
                   },
                   "scale": {
                     "type": "categorical"
                   }
-                }
-              },
-              "data": {
-                "queryName": "main_query"
-              }
-            }
-          },
-          "position": {
-            "x": 7,
-            "y": 3,
-            "width": 5,
-            "height": 7
-          }
-        },
-        {
-          "widget": {
-            "name": "dq_sjekker",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "datasetName": "ds_dq",
-                  "fields": [
-                    {
-                      "name": "checked_at",
-                      "expression": "`checked_at`"
-                    },
-                    {
-                      "name": "table_name",
-                      "expression": "`table_name`"
-                    },
-                    {
-                      "name": "check_name",
-                      "expression": "`check_name`"
-                    },
-                    {
-                      "name": "severity",
-                      "expression": "`severity`"
-                    },
-                    {
-                      "name": "passed",
-                      "expression": "`passed`"
-                    },
-                    {
-                      "name": "observed_value",
-                      "expression": "`observed_value`"
-                    },
-                    {
-                      "name": "threshold",
-                      "expression": "`threshold`"
-                    },
-                    {
-                      "name": "run_id",
-                      "expression": "`run_id`"
-                    }
-                  ],
-                  "disaggregated": true,
-                  "orders": [
-                    {
-                      "direction": "DESC",
-                      "expression": "`checked_at`"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "frame": {
-                "showTitle": true,
-                "title": "Datakvalitetssjekker"
-              },
-              "version": 2,
-              "widgetType": "table",
-              "encodings": {
-                "columns": [
+                },
+                "extra": [
                   {
-                    "fieldName": "checked_at",
+                    "fieldName": "date_local",
                     "format": {
                       "date": "year-month-day",
-                      "time": "locale-hour-minute",
-                      "type": "date-time"
-                    },
-                    "displayName": "Sjekket"
-                  },
-                  {
-                    "fieldName": "table_name",
-                    "displayName": "Tabell"
-                  },
-                  {
-                    "fieldName": "check_name",
-                    "displayName": "Sjekk"
-                  },
-                  {
-                    "fieldName": "severity",
-                    "displayName": "Alvorlighet",
-                    "style": {
-                      "rules": [
-                        {
-                          "condition": {
-                            "operand": {
-                              "type": "data-value",
-                              "value": "warning"
-                            },
-                            "operator": "="
-                          },
-                          "fontWeight": 600,
-                          "foreground": "#B06000"
-                        }
-                      ],
-                      "type": "basic"
-                    }
-                  },
-                  {
-                    "fieldName": "passed",
-                    "format": {
-                      "mappings": [
-                        {
-                          "alias": "Bestått",
-                          "value": "true"
-                        },
-                        {
-                          "alias": "Feilet",
-                          "value": "false"
-                        }
-                      ],
-                      "type": "alias"
-                    },
-                    "displayName": "Bestått",
-                    "style": {
-                      "rules": [
-                        {
-                          "backgroundColor": "#FCE8E6",
-                          "condition": {
-                            "operand": {
-                              "type": "data-value",
-                              "value": "false"
-                            },
-                            "operator": "="
-                          },
-                          "fontWeight": 600,
-                          "foreground": "#B3261E"
-                        }
-                      ],
-                      "type": "basic"
-                    }
-                  },
-                  {
-                    "fieldName": "observed_value",
-                    "displayName": "Observert verdi"
-                  },
-                  {
-                    "fieldName": "threshold",
-                    "displayName": "Terskel"
-                  },
-                  {
-                    "fieldName": "run_id",
-                    "displayName": "Kjøring"
-                  }
-                ],
-                "rowOrder": [
-                  {
-                    "by": "column-reversed",
-                    "field": {
-                      "index": 0
+                      "type": "date"
                     }
                   }
                 ]
@@ -1560,9 +1261,105 @@
           },
           "position": {
             "x": 0,
-            "y": 12,
+            "y": 3,
             "width": 12,
-            "height": 8
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "hdd_pris_tidsserie",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_daily",
+                  "fields": [
+                    {
+                      "name": "date_local",
+                      "expression": "`date_local`"
+                    },
+                    {
+                      "name": "mean_price_7d",
+                      "expression": "`mean_price_7d`"
+                    },
+                    {
+                      "name": "heating_degree_days",
+                      "expression": "`heating_degree_days`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Varmegrader og strømpris over tid"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "date_local",
+                  "axis": {
+                    "title": "Dato"
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "primary": {
+                    "fields": [
+                      {
+                        "fieldName": "mean_price_7d",
+                        "displayName": "Snittpris, 7-dagers (kr/kWh)"
+                      }
+                    ],
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "scale": {
+                      "type": "quantitative"
+                    }
+                  },
+                  "secondary": {
+                    "fields": [
+                      {
+                        "fieldName": "heating_degree_days",
+                        "displayName": "Varmegrader per dag (°C·dag)"
+                      }
+                    ],
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 1,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "scale": {
+                      "type": "quantitative"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 6
           }
         }
       ],
@@ -1730,6 +1527,1049 @@
         }
       ],
       "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "temperatur_pris",
+      "displayName": "Temperatur vs. pris",
+      "layout": [
+        {
+          "widget": {
+            "name": "snitt_temp_t",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_daily",
+                  "fields": [
+                    {
+                      "name": "avg(mean_temp)",
+                      "expression": "AVG(`mean_temp`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Snittemperatur"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(mean_temp)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "formatTemplate": "{{ @formatted }} °C"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "snitt_pris_t",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_daily",
+                  "fields": [
+                    {
+                      "name": "avg(mean_price)",
+                      "expression": "AVG(`mean_price`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Snittpris"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(mean_price)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 3,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "formatTemplate": "{{ @formatted }} kr/kWh"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "temp_pris_scatter_t",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_daily",
+                  "fields": [
+                    {
+                      "name": "season",
+                      "expression": "`season`"
+                    },
+                    {
+                      "name": "date_local",
+                      "expression": "`date_local`"
+                    },
+                    {
+                      "name": "precip_mm_sum",
+                      "expression": "`precip_mm_sum`"
+                    },
+                    {
+                      "name": "mean_temp",
+                      "expression": "`mean_temp`"
+                    },
+                    {
+                      "name": "mean_price",
+                      "expression": "`mean_price`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Temperatur vs. strømpris",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "opacity": 0.65
+              },
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "mean_temp",
+                  "axis": {
+                    "title": "Snittemperatur (°C)"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "mean_price",
+                  "axis": {
+                    "title": "Snittpris (kr/kWh)"
+                  },
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "season",
+                  "legend": {
+                    "title": "Sesong"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "extra": [
+                  {
+                    "fieldName": "date_local",
+                    "format": {
+                      "date": "year-month-day",
+                      "type": "date"
+                    }
+                  },
+                  {
+                    "fieldName": "precip_mm_sum",
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 1,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "displayName": "Nedbør (mm)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "temp_pris_tidsserie_t",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_daily",
+                  "fields": [
+                    {
+                      "name": "date_local",
+                      "expression": "`date_local`"
+                    },
+                    {
+                      "name": "mean_price_7d",
+                      "expression": "`mean_price_7d`"
+                    },
+                    {
+                      "name": "mean_temp_7d",
+                      "expression": "`mean_temp_7d`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Temperatur og strømpris over tid (7-dagers snitt)"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "date_local",
+                  "axis": {
+                    "title": "Dato"
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "primary": {
+                    "fields": [
+                      {
+                        "fieldName": "mean_price_7d",
+                        "displayName": "Snittpris, 7-dagers (kr/kWh)"
+                      }
+                    ],
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "scale": {
+                      "type": "quantitative"
+                    }
+                  },
+                  "secondary": {
+                    "fields": [
+                      {
+                        "fieldName": "mean_temp_7d",
+                        "displayName": "Snitttemperatur, 7-dagers (°C)"
+                      }
+                    ],
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 1,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "scale": {
+                      "type": "quantitative"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "nedbor_pris",
+      "displayName": "Nedbør vs. pris",
+      "layout": [
+        {
+          "widget": {
+            "name": "snitt_nedbor",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_daily",
+                  "fields": [
+                    {
+                      "name": "avg(precip_mm_sum)",
+                      "expression": "AVG(`precip_mm_sum`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Snitt nedbør per dag"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(precip_mm_sum)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "formatTemplate": "{{ @formatted }} mm"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "snitt_pris_n",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_daily",
+                  "fields": [
+                    {
+                      "name": "avg(mean_price)",
+                      "expression": "AVG(`mean_price`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Snittpris"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(mean_price)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 3,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "formatTemplate": "{{ @formatted }} kr/kWh"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "nedbor_pris_scatter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_daily",
+                  "fields": [
+                    {
+                      "name": "season",
+                      "expression": "`season`"
+                    },
+                    {
+                      "name": "date_local",
+                      "expression": "`date_local`"
+                    },
+                    {
+                      "name": "precip_mm_sum",
+                      "expression": "`precip_mm_sum`"
+                    },
+                    {
+                      "name": "mean_price",
+                      "expression": "`mean_price`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Nedbør vs. strømpris",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "opacity": 0.65
+              },
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "precip_mm_sum",
+                  "axis": {
+                    "title": "Nedbør (mm)"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "mean_price",
+                  "axis": {
+                    "title": "Snittpris (kr/kWh)"
+                  },
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "season",
+                  "legend": {
+                    "title": "Sesong"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "extra": [
+                  {
+                    "fieldName": "date_local",
+                    "format": {
+                      "date": "year-month-day",
+                      "type": "date"
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "nedbor_pris_tidsserie",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_daily",
+                  "fields": [
+                    {
+                      "name": "date_local",
+                      "expression": "`date_local`"
+                    },
+                    {
+                      "name": "precip_90d_sum",
+                      "expression": "`precip_90d_sum`"
+                    },
+                    {
+                      "name": "mean_price_7d",
+                      "expression": "`mean_price_7d`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Nedbør og strømpris over tid"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "date_local",
+                  "axis": {
+                    "title": "Dato"
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "primary": {
+                    "fields": [
+                      {
+                        "fieldName": "precip_90d_sum",
+                        "displayName": "Nedbør, rullerende 90 dager (mm)"
+                      }
+                    ],
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 0,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "scale": {
+                      "type": "quantitative"
+                    }
+                  },
+                  "secondary": {
+                    "fields": [
+                      {
+                        "fieldName": "mean_price_7d",
+                        "displayName": "Snittpris, 7-dagers (kr/kWh)"
+                      }
+                    ],
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "scale": {
+                      "type": "quantitative"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "datakvalitet",
+      "displayName": "Datakvalitet",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_tabell",
+            "queries": [
+              {
+                "name": "dashboards/01f1f1a7ddce1944810be3119d269f68/datasets/01f1f1a83fd2150db80f7edbd86afb8f_table_name",
+                "query": {
+                  "datasetName": "ds_dq",
+                  "fields": [
+                    {
+                      "name": "table_name",
+                      "expression": "`table_name`"
+                    },
+                    {
+                      "name": "table_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Filtrer på tabell"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "table_name",
+                    "queryName": "dashboards/01f1f1a7ddce1944810be3119d269f68/datasets/01f1f1a83fd2150db80f7edbd86afb8f_table_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_bestatt",
+            "queries": [
+              {
+                "name": "dashboards/01f1f1a7ddce1944810be3119d269f68/datasets/01f1f1a83fd2150db80f7edbd86afb8f_passed",
+                "query": {
+                  "datasetName": "ds_dq",
+                  "fields": [
+                    {
+                      "name": "passed",
+                      "expression": "`passed`"
+                    },
+                    {
+                      "name": "passed_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Filtrer på bestått"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "passed",
+                    "queryName": "dashboards/01f1f1a7ddce1944810be3119d269f68/datasets/01f1f1a83fd2150db80f7edbd86afb8f_passed"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 7,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "siste_kjoring",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_task_runs",
+                  "fields": [
+                    {
+                      "name": "max(finished_at)",
+                      "expression": "MAX(`finished_at`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Siste kjøring"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(finished_at)",
+                  "format": {
+                    "date": "year-month-day",
+                    "time": "locale-hour-minute",
+                    "type": "date-time"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "api_kall_per_dag",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ingestion",
+                  "fields": [
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    },
+                    {
+                      "name": "day",
+                      "expression": "`day`"
+                    },
+                    {
+                      "name": "sum(n_calls)",
+                      "expression": "SUM(`n_calls`)"
+                    },
+                    {
+                      "name": "kilde",
+                      "expression": "`kilde`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "facet": {
+                "type": "wrap",
+                "fieldName": "kilde",
+                "displayName": "Kilde",
+                "scale": {
+                  "type": "categorical"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "API-kall per dag",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "stack"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "day",
+                  "axis": {
+                    "title": "Dag"
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(n_calls)",
+                  "axis": {
+                    "title": "Antall API-kall"
+                  },
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "status",
+                  "legend": {
+                    "title": "Status"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 0,
+            "width": 5,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "dq_sjekker",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_dq",
+                  "fields": [
+                    {
+                      "name": "checked_at",
+                      "expression": "`checked_at`"
+                    },
+                    {
+                      "name": "table_name",
+                      "expression": "`table_name`"
+                    },
+                    {
+                      "name": "check_name",
+                      "expression": "`check_name`"
+                    },
+                    {
+                      "name": "severity",
+                      "expression": "`severity`"
+                    },
+                    {
+                      "name": "passed",
+                      "expression": "`passed`"
+                    },
+                    {
+                      "name": "observed_value",
+                      "expression": "`observed_value`"
+                    },
+                    {
+                      "name": "threshold",
+                      "expression": "`threshold`"
+                    },
+                    {
+                      "name": "run_id",
+                      "expression": "`run_id`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "`checked_at`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Datakvalitetssjekker"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "checked_at",
+                    "format": {
+                      "date": "year-month-day",
+                      "time": "locale-hour-minute",
+                      "type": "date-time"
+                    },
+                    "displayName": "Sjekket"
+                  },
+                  {
+                    "fieldName": "table_name",
+                    "displayName": "Tabell"
+                  },
+                  {
+                    "fieldName": "check_name",
+                    "displayName": "Sjekk"
+                  },
+                  {
+                    "fieldName": "severity",
+                    "displayName": "Alvorlighet",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "warning"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#B06000"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  },
+                  {
+                    "fieldName": "passed",
+                    "format": {
+                      "mappings": [
+                        {
+                          "alias": "Bestått",
+                          "value": "true"
+                        },
+                        {
+                          "alias": "Feilet",
+                          "value": "false"
+                        }
+                      ],
+                      "type": "alias"
+                    },
+                    "displayName": "Bestått",
+                    "style": {
+                      "rules": [
+                        {
+                          "backgroundColor": "#FCE8E6",
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "false"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#B3261E"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  },
+                  {
+                    "fieldName": "observed_value",
+                    "displayName": "Observert verdi"
+                  },
+                  {
+                    "fieldName": "threshold",
+                    "displayName": "Terskel"
+                  },
+                  {
+                    "fieldName": "run_id",
+                    "displayName": "Kjøring"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column-reversed",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
       "layoutVersion": "GRID_V1"
     }
   ],
